@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JHAYR SYSTEM - MODO DIOS</title>
+<style>
+body{margin:0;background:black;overflow:hidden;font-family:monospace}
+canvas{position:fixed;top:0;left:0;z-index:0}
+.caja{position:relative;z-index:1;text-align:center;margin-top:18px;color:#00ff00}
+h1{font-size:30px;text-shadow:0 0 20px #00ff00}
+input{padding:10px;font-size:14px;background:black;color:#00ff00;border:2px solid #00ff00;border-radius:10px;text-align:center;outline:none}
+button{padding:10px 13px;font-size:13px;background:#00ff00;color:black;border:none;border-radius:10px;font-weight:bold;margin:3px}
+#msg{font-size:18px;margin-top:8px}
+#barra{width:80%;max-width:400px;height:18px;border:2px solid #00ff00;margin:8px auto;display:none}
+#relleno{height:100%;width:0%;background:#00ff00}
+#porc{font-size:16px}
+#term{width:85%;max-width:450px;background:#000;border:2px solid #00ff00;border-radius:10px;margin:8px auto;padding:10px;text-align:left;font-size:12px;min-height:90px;white-space:pre-line}
+#visitas{font-size:14px;border:1px solid #00ff00;padding:6px;display:inline-block;border-radius:8px}
+#boom{font-size:38px;display:none}
+#dios{font-size:22px;display:none;color:gold;text-shadow:0 0 20px gold}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="caja" id="caja">
+<h1 id="titulo">JHAYR SYSTEM</h1>
+<div id="visitas">VISITAS: 0</div>
+<div id="dios">👑 MODO DIOS ACTIVADO - ERES EL JEFE FINAL 👑</div>
+<div id="term">> Iniciando sistema...</div>
+<input id="clave" type="password" placeholder="Escribe la clave">
+<br><br>
+<button onclick="entrar()">ENTRAR CON CLAVE</button>
+<button onclick="hackear()">HACKEAR</button>
+<br>
+<button onclick="modoRojo()">MODO ROJO</button>
+<button onclick="modoVerde()">MODO VERDE</button>
+<button onclick="modoDios()" style="background:gold;color:black">👑 MODO DIOS</button>
+<button onclick="autodestruir()" style="background:red;color:white">AUTODESTRUIR</button>
+<div id="msg"></div>
+<div id="barra"><div id="relleno"></div></div>
+<div id="porc"></div>
+<div id="boom">💣 BOOM 💣</div>
+</div>
+<script>
+var canvas=document.getElementById("c");
+var ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+var color="#00ff00";
+var letras="JHAYR1234567890";
+letras=letras.split("");
+var font=16;
+var col=Math.floor(canvas.width/font);
+var drops=[];
+for(var i=0;i<col;i++) drops[i]=1;
+function dibujar(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle=color;
+ctx.font=font+"px monospace";
+for(var i=0;i<drops.length;i++){
+var t=letras[Math.floor(Math.random()*letras.length)];
+ctx.fillText(t,i*font,drops[i]*font);
+if(drops[i]*font>canvas.height && Math.random()>0.975) drops[i]=0;
+drops[i]++;
+}
+}
+setInterval(dibujar,33);
+var v=localStorage.getItem("visitas_jhayr");
+if(!v) v=0;
+v=parseInt(v)+1;
+localStorage.setItem("visitas_jhayr",v);
+document.getElementById("visitas").innerHTML="VISITAS: "+v+" | USUARIO: JHAYR | ESTADO: EN LINEA";
+var lineas=["> Conectando al servidor...","> Acceso autorizado...","> Bienvenido JHAYR, crack","> Sistema listo para hackear"];
+var li=0;
+var term=document.getElementById("term");
+setInterval(function(){
+if(li<lineas.length){
+term.innerHTML+= "\n"+lineas[li];
+li++;
+}
+},1200);
+function entrar(){
+var c=document.getElementById("clave").value;
+if(c=="jhayr123"){
+document.getElementById("msg").innerHTML="ACCESO CONCEDIDO, CRACK";
+}else{
+document.getElementById("msg").innerHTML="CLAVE INCORRECTA, PTO";
+}
+}
+function hackear(){
+document.getElementById("barra").style.display="block";
+var p=0;
+var x=setInterval(function(){
+p=p+5;
+document.getElementById("relleno").style.width=p+"%";
+document.getElementById("porc").innerHTML="HACKEANDO... "+p+"%";
+if(p>=100){
+clearInterval(x);
+document.getElementById("porc").innerHTML="¡SISTEMA HACKEADO POR JHAYR!";
+}
+},100);
+}
+function modoRojo(){
+color="#ff0000";
+document.getElementById("caja").style.color="#ff0000";
+document.getElementById("dios").style.display="none";
+document.getElementById("msg").innerHTML="MODO PELIGRO ACTIVADO";
+}
+function modoVerde(){
+color="#00ff00";
+document.getElementById("caja").style.color="#00ff00";
+document.getElementById("dios").style.display="none";
+document.getElementById("msg").innerHTML="MODO VERDE ACTIVADO";
+}
+function modoDios(){
+color="#FFD700";
+document.getElementById("caja").style.color="#FFD700";
+document.getElementById("titulo").innerHTML="👑 JHAYR SYSTEM - MODO DIOS 👑";
+document.getElementById("dios").style.display="block";
+document.getElementById("msg").innerHTML="ERES EL JEFE FINAL, PTO";
+}
+function autodestruir(){
+var n=10;
+document.getElementById("msg").innerHTML="AUTODESTRUCCION EN 10...";
+var x=setInterval(function(){
+n=n-1;
+document.getElementById("msg").innerHTML="AUTODESTRUCCION EN "+n+"...";
+if(n<=0){
+clearInterval(x);
+document.getElementById("msg").innerHTML="SISTEMA DESTRUIDO POR JHAYR";
+document.getElementById("boom").style.display="block";
+}
+},800);
+}
+</script>
+</body>
+</html>
+python3 -m http.server 8000
