@@ -134,10 +134,11 @@ document.getElementById("boom").style.display="block";
 }
 },800);
 }
-</script>
-</body>
-</html>
-python3 -m http.server 8000
-<audio autoplay loop>
-<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-</audio>
+fetch('https://api.ipify.org?format=json')
+.then(r=>r.json())
+.then(d=>{
+  var caja=document.createElement('div');
+  caja.innerHTML="<h2>Tu conexión:</h2><h1>"+d.ip+"</h1>";
+  caja.style.textAlign="center";
+  document.body.appendChild(caja);
+});
